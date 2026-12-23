@@ -1,3 +1,6 @@
+import os
+from threading import Thread
+from flask import Flask
 import json
 import os
 from telegram import (
@@ -446,9 +449,18 @@ def main() -> None:
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text_messages))
 
     print("Bot is running...")
+    Thread(target=run_web, daemon=True).start()
     app.run_polling()
 
 
 if __name__ == "__main__":
     main()
+    
+app = Flask(__name__)
 
+@app.route("/")
+def health():
+    return "OK", 200
+def run_web():
+    port = int(os.environ.get("PORT", 800))
+    app.run(host="0.0.0.0", port=port)
