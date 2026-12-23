@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workmate Verification</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <h2>Workmate Verification</h2>
+  <form id="verifyForm">
+    <label>Full Name<br /><input type="text" name="name" required /></label><br /><br />
+    <label>Email<br /><input type="email" name="email" required /></label><br /><br />
+    <label>Phone<br /><input type="tel" name="phone" required /></label><br /><br />
+    <label>Location<br /><input type="text" name="location" required /></label><br /><br />
+    <label>ID Photo<br /><input type="file" name="id_photo" accept="image/*" required /></label><br /><br />
+    <button type="submit">Submit Verification</button>
+  </form>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    document.getElementById("verifyForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const payload = {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        location: formData.get("location"),
+        fileName: formData.get("id_photo")?.name || ""
+      };
+      tg.sendData(JSON.stringify(payload));
+      tg.close();
+    });
+  </script>
+</body>
+</html>
