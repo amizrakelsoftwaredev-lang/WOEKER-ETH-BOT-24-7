@@ -452,10 +452,6 @@ def main() -> None:
     Thread(target=run_web, daemon=True).start()
     app.run_polling()
 
-
-if __name__ == "__main__":
-    main()
-    
 app = Flask(__name__)
 
 @app.route("/")
@@ -464,3 +460,7 @@ def health():
 def run_web():
     port = int(os.environ.get("PORT", 800))
     app.run(host="0.0.0.0", port=port)
+
+if __name__ == "__main__":
+    main()
+    
